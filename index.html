@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pull Request: Date Night</title>
+    <style>
+        /* GitHub Dark Mode Theme */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            max-width: 500px;
+            width: 90%;
+            padding: 30px;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            background-color: #161b22;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        h2 {
+            border-bottom: 1px solid #21262d;
+            padding-bottom: 15px;
+            margin-top: 0;
+            color: #f0f6fc;
+        }
+        .text-body {
+            font-size: 16px;
+            line-height: 1.5;
+            margin: 20px 0;
+        }
+        .terminal {
+            background: #0d1117;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
+            text-align: left;
+            color: #8b949e;
+            margin: 20px 0;
+            border: 1px solid #30363d;
+        }
+        .highlight {
+            color: #79c0ff;
+        }
+        .success-text {
+            color: #3fb950;
+            font-weight: bold;
+        }
+        /* Buttons */
+        .btn {
+            background-color: #238636;
+            color: #ffffff;
+            border: 1px solid rgba(240, 246, 252, 0.1);
+            border-radius: 6px;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background-color: #2ea043;
+        }
+        .btn-outline {
+            background-color: transparent;
+            color: #c9d1d9;
+            border: 1px solid #30363d;
+        }
+        .btn-outline:hover {
+            background-color: #30363d;
+            border-color: #8b949e;
+        }
+        /* State management */
+        .hidden {
+            display: none !important;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container fade-in" id="step1">
+        <h2>Pull Request #2</h2>
+        <div class="text-body">
+            You have a pending invitation from <span class="highlight">@your-boyfriend</span>.<br><br>
+            <strong>Title:</strong> The Super Mario Galaxy Movie Date Night<br>
+            <strong>Branch:</strong> <code>feature/mario-galaxy-date</code> into <code>main</code>
+        </div>
+        <button class="btn" onclick="nextStep(1)">Review Changes</button>
+    </div>
+
+    <div class="container hidden fade-in" id="step2">
+        <h2>Running Checks...</h2>
+        <div class="terminal" id="terminal-text">
+            > git checkout feature/mario-galaxy-date<br>
+            > checking streaming compatibility...<br>
+            > calculating Sonic Drive-In snacks logic...<br>
+        </div>
+        <button class="btn btn-outline hidden" id="btn-step2" onclick="nextStep(2)">View Commit Details</button>
+    </div>
+
+    <div class="container hidden fade-in" id="step3">
+        <h2>Commit History</h2>
+        <div class="terminal">
+            <span class="success-text">+</span> Added The Super Mario Galaxy Movie.<br>
+            <span class="success-text">+</span> Added Sonic Drive-In dependency.<br>
+            <span class="success-text">+</span> Resolved "what to do tonight" conflict.
+        </div>
+        <div class="text-body">
+            Are you ready to merge this pull request?
+        </div>
+        <button class="btn" style="background-color: #8957e5;" onclick="nextStep(3)">Merge Pull Request</button>
+    </div>
+
+    <div class="container hidden fade-in" id="step4">
+        <h2><span class="success-text">Merged Successfully! 🎉</span></h2>
+        <div class="text-body">
+            Date night is officially scheduled.<br><br>
+            <strong>When:</strong> Thursday, April 9th at 7:00 PM<br>
+            <strong>Where:</strong> [Insert App/Link Here, e.g., Teleparty/Discord]<br>
+            <strong>Dress Code:</strong> PJs strictly enforced.<br><br>
+            See you then! ❤️
+        </div>
+    </div>
+
+    <script>
+        function nextStep(currentStep) {
+            document.getElementById('step' + currentStep).classList.add('hidden');
+            
+            let next = currentStep + 1;
+            let nextElement = document.getElementById('step' + next);
+            nextElement.classList.remove('hidden');
+
+            // Simulate terminal typing effect for Step 2
+            if (next === 2) {
+                setTimeout(() => {
+                    document.getElementById('terminal-text').innerHTML += '> <span class="success-text">All checks passed. 100% Match.</span>';
+                    document.getElementById('btn-step2').classList.remove('hidden');
+                }, 1500);
+            }
+        }
+    </script>
+
+</body>
+</html>
